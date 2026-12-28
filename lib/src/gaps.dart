@@ -33,15 +33,15 @@ enum GapsSize {
 /// The values Window Gaps keeps in Denial's settings.
 abstract final class GapsOptions {
   /// The on/off switch.
-  static const enabled = SwitchOption('denial_gaps.enabled');
+  static const enabled = SwitchOption('licorice_gaps.enabled');
 
   /// Which [GapsSize] to use while it is on. Kept from the first version:
   /// it is still read, never removed, and only used while [gapPx] is unset.
-  static const size = ChoiceOption('denial_gaps.size', initial: 'medium');
+  static const size = ChoiceOption('licorice_gaps.size', initial: 'medium');
 
   /// The space while it is on, in pixels, set with the panel's slider.
   static const gapPx = SliderOption(
-    'denial_gaps.gapPx',
+    'licorice_gaps.gapPx',
     initial: 16,
     min: 0,
     max: 64,
@@ -52,7 +52,7 @@ abstract final class GapsOptions {
   /// The space the user had before Window Gaps was turned on, or -1 when
   /// nothing is saved. It is never shown.
   static const saved = SliderOption(
-    'denial_gaps.savedPadding',
+    'licorice_gaps.savedPadding',
     initial: nothingSaved,
     min: nothingSaved,
     max: 64,
@@ -62,7 +62,7 @@ abstract final class GapsOptions {
 
   /// True once the default key was offered, so a key the user removes or
   /// changes is never put back. It is never shown.
-  static const shortcutOffered = SwitchOption('denial_gaps.shortcutOffered');
+  static const shortcutOffered = SwitchOption('licorice_gaps.shortcutOffered');
 }
 
 /// True when the user has a slider value of their own.
@@ -85,7 +85,7 @@ double? gapPxToCarryOver(ShellSettings settings) {
 }
 
 /// The action's ID, shared by the action and the default key.
-const String gapsActionId = 'denial_gaps.toggle';
+const String gapsActionId = 'licorice_gaps.toggle';
 
 /// The default key, in Denial's own spelling.
 const String defaultShortcut = 'Ctrl+T';

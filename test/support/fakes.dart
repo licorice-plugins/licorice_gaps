@@ -131,7 +131,7 @@ class FakeShortcuts extends ShortcutConfigurationController {
     pluginActions: [
       if (listed)
         const PluginActionDescriptor(
-          id: 'denial_gaps.toggle',
+          id: 'licorice_gaps.toggle',
           label: 'Window gaps',
           description: '',
           provider: 'Window Gaps',
@@ -153,6 +153,20 @@ class FakeShortcuts extends ShortcutConfigurationController {
       configuration: _configuration(),
       loading: false,
     );
+  }
+
+  @override
+  Future<bool> updateShortcut({
+    required String existingShortcut,
+    required DenialShortcutBinding shortcut,
+  }) async {
+    final at = bindings.indexWhere((b) => b.shortcut == existingShortcut);
+    bindings[at] = shortcut;
+    state = ShortcutConfigurationState(
+      configuration: _configuration(),
+      loading: false,
+    );
+    return true;
   }
 
   @override

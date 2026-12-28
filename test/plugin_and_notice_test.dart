@@ -5,10 +5,10 @@ import 'package:denial_flutter_sdk/models.dart';
 import 'package:denial_flutter_sdk/settings.dart';
 import 'package:denial_flutter_sdk/state.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
-import 'package:denial_gaps/denial_gaps.dart';
-import 'package:denial_gaps/src/gaps.dart' show gapsActionMonitor;
-import 'package:denial_gaps/src/notice.dart';
-import 'package:denial_gaps/src/strings.dart';
+import 'package:licorice_gaps/licorice_gaps.dart';
+import 'package:licorice_gaps/src/gaps.dart' show gapsActionMonitor;
+import 'package:licorice_gaps/src/notice.dart';
+import 'package:licorice_gaps/src/strings.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,7 +47,7 @@ void main() {
 
     testWidgets('the action has a valid ID and short texts', (t) async {
       expect(_identity.hasMatch(action.id), isTrue);
-      expect(action.id, 'denial_gaps.toggle');
+      expect(action.id, 'licorice_gaps.toggle');
       for (final code in ['en']) {
         late BuildContext context;
         await t.pumpWidget(
@@ -193,11 +193,11 @@ void main() {
     double opacity(WidgetTester t) =>
         t.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity;
 
-    final pill = find.byKey(const ValueKey('denial_gaps.notice'));
-    final panel = find.byKey(const ValueKey('denial_gaps.panel'));
+    final pill = find.byKey(const ValueKey('licorice_gaps.notice'));
+    final panel = find.byKey(const ValueKey('licorice_gaps.panel'));
 
     Future<void> closePanel(WidgetTester t) async {
-      await t.tap(find.byKey(const ValueKey('denial_gaps.panel.close')));
+      await t.tap(find.byKey(const ValueKey('licorice_gaps.panel.close')));
       await t.pump();
       await t.pump(leaveTime);
       await t.pump();
@@ -310,7 +310,7 @@ void main() {
       await press(t);
       expect(padding(), 42);
       expect(
-        find.byKey(const ValueKey('denial_gaps.panel.value')),
+        find.byKey(const ValueKey('licorice_gaps.panel.value')),
         findsOneWidget,
       );
       expect(find.text('42'), findsOneWidget);
@@ -434,7 +434,7 @@ void main() {
       );
       expect(fade.opacity, 1, reason: 'in after the short fade');
       await t.pump(bounceGuard);
-      await t.tap(find.byKey(const ValueKey('denial_gaps.panel.close')));
+      await t.tap(find.byKey(const ValueKey('licorice_gaps.panel.close')));
       await t.pump();
       await t.pump(reducedFade);
       await t.pump();
@@ -471,7 +471,7 @@ void main() {
       final target = keys.added.single.target;
       expect(
         target is DenialShortcutPluginActionTarget &&
-            target.id == 'denial_gaps.toggle',
+            target.id == 'licorice_gaps.toggle',
         isTrue,
       );
       expect(offered(), isTrue);
@@ -493,7 +493,7 @@ void main() {
         t,
         windows: const [],
         shortcuts: FakeShortcuts([
-          binding('Ctrl+Alt+G', pluginAction: 'denial_gaps.toggle'),
+          binding('Ctrl+Alt+G', pluginAction: 'licorice_gaps.toggle'),
         ]),
       );
       await t.pump();
@@ -508,6 +508,51 @@ void main() {
       );
       await t.pump();
       expect(keys.added, isEmpty);
+    });
+
+    testWidgets('what was set up as denial_gaps is kept', (t) async {
+      const suffixes = {'shortcutOffered': true, 'enabled': true};
+      await show(
+        t,
+        windows: const [],
+        plugins: {
+          for (final e in suffixes.entries) 'denial_gaps.${e.key}': e.value,
+        },
+        shortcuts: FakeShortcuts([
+          binding('Super+G', pluginAction: 'denial_gaps.toggle'),
+          binding('Super+J', pluginAction: 'denial_gapsy.toggle'),
+        ]),
+      );
+      await t.pump();
+      await t.pump();
+      expect(on(), isTrue);
+      expect(offered(), isTrue);
+      // Ctrl+T was offered then, so it is not added now.
+      expect(keys.added, isEmpty);
+      expect(
+        [
+          for (final b in keys.bindings)
+            (b.shortcut, (b.target as DenialShortcutPluginActionTarget).id),
+        ],
+        [
+          ('Super+G', 'licorice_gaps.toggle'),
+          ('Super+J', 'denial_gapsy.toggle'),
+        ],
+      );
+    });
+
+    testWidgets('a value set under the new name wins', (t) async {
+      await show(
+        t,
+        windows: const [],
+        plugins: {
+          'denial_gaps.enabled': true,
+          GapsOptions.enabled.id: false,
+          GapsOptions.shortcutOffered.id: true,
+        },
+      );
+      await t.pump();
+      expect(on(), isFalse);
     });
 
     testWidgets('it waits until Denial lists the action', (t) async {

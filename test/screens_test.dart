@@ -3,8 +3,8 @@ import 'package:denial_flutter_sdk/models.dart';
 import 'package:denial_flutter_sdk/settings.dart';
 import 'package:denial_flutter_sdk/state.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
-import 'package:denial_gaps/denial_gaps.dart';
-import 'package:denial_gaps/src/notice.dart';
+import 'package:licorice_gaps/licorice_gaps.dart';
+import 'package:licorice_gaps/src/notice.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -78,8 +78,8 @@ void main() {
 
   bool on() => GapsOptions.enabled.read(container.read(shellSettingsProvider));
 
-  final panel = find.byKey(const ValueKey('denial_gaps.panel'));
-  final pill = find.byKey(const ValueKey('denial_gaps.notice'));
+  final panel = find.byKey(const ValueKey('licorice_gaps.panel'));
+  final pill = find.byKey(const ValueKey('licorice_gaps.notice'));
   Finder under(int monitor, Finder what) => find.descendant(
     of: find.byKey(ValueKey('screen$monitor')),
     matching: what,

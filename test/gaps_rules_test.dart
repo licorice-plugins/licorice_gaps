@@ -1,5 +1,5 @@
 import 'package:denial_flutter_sdk/settings.dart';
-import 'package:denial_gaps/src/gaps.dart';
+import 'package:licorice_gaps/src/gaps.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -27,7 +27,7 @@ void main() {
   group('free size', () {
     test('the slider runs 0 to 64 px in steps of 2 from 16', () {
       const slider = GapsOptions.gapPx;
-      expect(slider.id, 'denial_gaps.gapPx');
+      expect(slider.id, 'licorice_gaps.gapPx');
       expect((slider.min, slider.max, slider.step), (0, 64, 2));
       expect(slider.initial, 16);
       expect(slider.unit, 'px');
@@ -274,7 +274,7 @@ void main() {
         planDefaultShortcut(
           offered: false,
           bindings: const [
-            (shortcut: 'Ctrl+Alt+G', pluginActionId: 'denial_gaps.toggle'),
+            (shortcut: 'Ctrl+Alt+G', pluginActionId: 'licorice_gaps.toggle'),
           ],
           actionListed: true,
         ),

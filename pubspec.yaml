@@ -1,4 +1,4 @@
-name: denial_gaps
+name: licorice_gaps
 description: Window Gaps for Denial. One switch that makes the space between windows and around the screen edges bigger, and puts it back exactly as it was.
 publish_to: none
 version: 0.0.0
@@ -18,7 +18,7 @@ dev_dependencies:
 
 denial_plugin:
   schema: 1
-  name: Window Gaps
+  name: Window Gaps for Denial
   provides:
     - contract: package:denial_flutter_sdk/actions.dart#ShellAction
     - contract: package:denial_flutter_sdk/surfaces.dart#ShellSurface

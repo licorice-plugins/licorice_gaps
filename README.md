@@ -1,20 +1,29 @@
-# Window Gaps
+# Window Gaps for Denial
 
-A small plugin for the [Denial](https://github.com/denialwm/denial) desktop.
+A small plugin for the [Denial](https://github.com/denialwm/denial) desktop,
+from [Licorice Plugins](https://github.com/licorice-plugins).
 It does one thing: it makes the space between your windows, and between the
 windows and the edges of the screen, bigger. Turn it off and the space goes
 back to exactly what you had.
 
-
 ## Install
 
 ```sh
-denial-plugins add https://github.com/denialwm-extras/denial_gaps.git && denial-plugins apply
+denial-plugins add https://github.com/licorice-plugins/licorice_gaps.git && denial-plugins apply
 ```
 
 To go back to the version you had before: `denial-plugins undo`. To remove
 it, turn the space off with your configured shortcut first, then
-`denial-plugins remove denial_gaps && denial-plugins apply`.
+`denial-plugins remove licorice_gaps && denial-plugins apply`.
+
+### If you had it as `denial_gaps`
+
+The package was renamed, so Denial sees a new plugin. Swap the two in one go;
+your settings and shortcuts are kept:
+
+```sh
+denial-plugins remove denial_gaps && denial-plugins add https://github.com/licorice-plugins/licorice_gaps.git && denial-plugins apply
+```
 
 ## What it does
 
@@ -50,7 +59,7 @@ around them.
    16 px. It also closes by itself after 4 seconds with nothing done, but not
    while the pointer is over it.
 3. Use Denial's general **Settings → Shortcuts** page to edit the binding for
-   **Window gaps** (`denial_gaps.toggle`) and keep its existing action target.
+   **Window gaps** (`licorice_gaps.toggle`) and keep its existing action target.
    Set it to **Super+G** if that key is free. If it belongs to another action,
    choose another free shortcut or resolve the conflict first. Custom shortcuts
    remain valid; the panel also closes with the configured shortcut.
@@ -71,7 +80,11 @@ around them.
 - If you remove the plugin while it is on, turn it off first so your own space
   comes back.
 
----
+## Trademarks
+
+Licorice Plugins is not affiliated with the Denial project. Denial™ and the
+Denial logo are trademarks of Doctor Logix. See the
+[trademark policy](https://github.com/denialwm/denial/blob/main/TRADEMARKS.md).
 
 ## License
 

@@ -10,7 +10,8 @@ final class GapsStrings {
 
   factory GapsStrings.of(BuildContext context) => const GapsStrings._();
 
-  factory GapsStrings.forLanguage(String? languageCode) => const GapsStrings._();
+  factory GapsStrings.forLanguage(String? languageCode) =>
+      const GapsStrings._();
 
   String get title => 'Window gaps';
 
@@ -41,25 +42,21 @@ final class GapsStrings {
   };
 
   /// The notice's second line. Null leaves it out: on, with no key to show.
-  String? detail(
-    GapsToggle result,
-    GapsBlock block,
-    String? key,
-  ) => switch (result) {
-    GapsToggle.turnedOn => key == null ? null : '$key turns it off',
-    GapsToggle.turnedOff => 'Your previous spacing is back',
-    GapsToggle.blocked => switch (block) {
-      GapsBlock.maximized => 'Restore the maximized window to use it',
-      _ => 'Leave full screen to use it',
-    },
-  };
+  String? detail(GapsToggle result, GapsBlock block, String? key) =>
+      switch (result) {
+        GapsToggle.turnedOn => key == null ? null : '$key turns it off',
+        GapsToggle.turnedOff => 'Your previous spacing is back',
+        GapsToggle.blocked => switch (block) {
+          GapsBlock.maximized => 'Restore the maximized window to use it',
+          _ => 'Leave full screen to use it',
+        },
+      };
 
   // The panel in the middle of the screen.
 
   /// The line under the title: the switch's state, read aloud when it changes.
-  String panelState({required bool on}) => on
-      ? 'On · every side together'
-      : 'Off · your previous spacing is back';
+  String panelState({required bool on}) =>
+      on ? 'On · every side together' : 'Off · your previous spacing is back';
 
   /// Next to the big value while it is off.
   String get whenOn => 'when on';

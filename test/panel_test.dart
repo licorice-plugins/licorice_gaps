@@ -4,8 +4,8 @@ import 'package:denial_flutter_sdk/models.dart';
 import 'package:denial_flutter_sdk/settings.dart';
 import 'package:denial_flutter_sdk/state.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
-import 'package:denial_gaps/denial_gaps.dart';
-import 'package:denial_gaps/src/notice.dart';
+import 'package:licorice_gaps/licorice_gaps.dart';
+import 'package:licorice_gaps/src/notice.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -91,10 +91,10 @@ void main() {
   ShellInteractionSnapshot regions() =>
       container.read(shellInteractionRegistryProvider);
 
-  final panel = find.byKey(const ValueKey('denial_gaps.panel'));
-  final pill = find.byKey(const ValueKey('denial_gaps.notice'));
-  final slider = find.byKey(const ValueKey('denial_gaps.panel.slider'));
-  Finder part(String name) => find.byKey(ValueKey('denial_gaps.panel.$name'));
+  final panel = find.byKey(const ValueKey('licorice_gaps.panel'));
+  final pill = find.byKey(const ValueKey('licorice_gaps.notice'));
+  final slider = find.byKey(const ValueKey('licorice_gaps.panel.slider'));
+  Finder part(String name) => find.byKey(ValueKey('licorice_gaps.panel.$name'));
   String shown(WidgetTester t) => t.widget<Text>(part('value')).data ?? '';
 
   /// The shortcut, as Denial runs it.
@@ -131,7 +131,7 @@ void main() {
       expect(regions().capturesFullScene, isFalse);
       expect(
         FocusManager.instance.primaryFocus?.debugLabel,
-        'denial_gaps.panel.slider',
+        'licorice_gaps.panel.slider',
         reason: 'the slider has the keyboard first',
       );
     });
@@ -317,10 +317,7 @@ void main() {
       expect(on(), isFalse);
       expect(padding(), 6);
       expect(panel, findsOneWidget);
-      expect(
-        find.text('Off · your previous spacing is back'),
-        findsOneWidget,
-      );
+      expect(find.text('Off · your previous spacing is back'), findsOneWidget);
       expect(find.text('when on'), findsOneWidget);
 
       // While off, a new size is kept for later and the windows stay.
@@ -421,7 +418,7 @@ void main() {
       await show(t);
       await shortcut(t);
       String? focused() => FocusManager.instance.primaryFocus?.debugLabel;
-      expect(focused(), 'denial_gaps.panel.slider');
+      expect(focused(), 'licorice_gaps.panel.slider');
       final order = <String?>[];
       for (var i = 0; i < 6; i++) {
         await t.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -429,12 +426,12 @@ void main() {
         order.add(focused());
       }
       expect(order, [
-        'denial_gaps.panel.plus',
-        'denial_gaps.panel.reset',
-        'denial_gaps.panel.close',
-        'denial_gaps.panel.switch',
-        'denial_gaps.panel.minus',
-        'denial_gaps.panel.slider',
+        'licorice_gaps.panel.plus',
+        'licorice_gaps.panel.reset',
+        'licorice_gaps.panel.close',
+        'licorice_gaps.panel.switch',
+        'licorice_gaps.panel.minus',
+        'licorice_gaps.panel.slider',
       ]);
       expect(panel, findsOneWidget, reason: 'Tab stays inside');
     });

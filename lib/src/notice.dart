@@ -20,6 +20,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'gaps.dart';
+import 'old_names.dart';
 import 'strings.dart';
 
 /// Coming in: fade and a rise of 8 px.
@@ -111,6 +112,7 @@ class _GapsNoticeViewState extends ConsumerState<GapsNoticeView> {
   late double _durationScale =
       widget.surface.environment.settings.animations.durationScale;
   StreamSubscription<ShellSurfaceEnvironment>? _events;
+  OldNames? _oldNames;
 
   _Panel _panel = _Panel.closed;
 
@@ -139,6 +141,8 @@ class _GapsNoticeViewState extends ConsumerState<GapsNoticeView> {
       _durationScale = environment.settings.animations.durationScale;
       _main = environment.isMainOutput;
     });
+    // First, so the upkeep below finds the values and the key it kept.
+    _oldNames = OldNames(ProviderScope.containerOf(context, listen: false));
     // A restart, a size from the first version, or a change while the shell
     // was off.
     scheduleMicrotask(_start);
@@ -155,6 +159,7 @@ class _GapsNoticeViewState extends ConsumerState<GapsNoticeView> {
     if (identical(_views[_monitor], this)) _views.remove(_monitor);
     if (_holder == _monitor) _holder = null;
     _events?.cancel();
+    _oldNames?.close();
     _timer?.cancel();
     _leaveTimer?.cancel();
     _idle?.cancel();
@@ -198,6 +203,7 @@ class _GapsNoticeViewState extends ConsumerState<GapsNoticeView> {
         shortcuts.busy) {
       return;
     }
+    _oldNames?.copy();
     final settings = ref.read(shellSettingsProvider);
     final plan = planDefaultShortcut(
       offered: GapsOptions.shortcutOffered.read(settings),
@@ -206,7 +212,7 @@ class _GapsNoticeViewState extends ConsumerState<GapsNoticeView> {
           (
             shortcut: binding.shortcut,
             pluginActionId: switch (binding.target) {
-              DenialShortcutPluginActionTarget(:final id) => id,
+              DenialShortcutPluginActionTarget(:final id) => currentId(id),
               _ => null,
             },
           ),
@@ -754,7 +760,7 @@ class GapsNoticePill extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       child: ConstrainedBox(
-        key: const ValueKey('denial_gaps.notice'),
+        key: const ValueKey('licorice_gaps.notice'),
         constraints: const BoxConstraints(
           minWidth: 240,
           maxWidth: 420,
@@ -1076,15 +1082,15 @@ class GapsPanel extends StatefulWidget {
 
 class _GapsPanelState extends State<GapsPanel> {
   final FocusNode _root = FocusNode(
-    debugLabel: 'denial_gaps.panel',
+    debugLabel: 'licorice_gaps.panel',
     skipTraversal: true,
   );
-  final FocusNode _switch = FocusNode(debugLabel: 'denial_gaps.panel.switch');
-  final FocusNode _minus = FocusNode(debugLabel: 'denial_gaps.panel.minus');
-  final FocusNode _slider = FocusNode(debugLabel: 'denial_gaps.panel.slider');
-  final FocusNode _plus = FocusNode(debugLabel: 'denial_gaps.panel.plus');
-  final FocusNode _reset = FocusNode(debugLabel: 'denial_gaps.panel.reset');
-  final FocusNode _close = FocusNode(debugLabel: 'denial_gaps.panel.close');
+  final FocusNode _switch = FocusNode(debugLabel: 'licorice_gaps.panel.switch');
+  final FocusNode _minus = FocusNode(debugLabel: 'licorice_gaps.panel.minus');
+  final FocusNode _slider = FocusNode(debugLabel: 'licorice_gaps.panel.slider');
+  final FocusNode _plus = FocusNode(debugLabel: 'licorice_gaps.panel.plus');
+  final FocusNode _reset = FocusNode(debugLabel: 'licorice_gaps.panel.reset');
+  final FocusNode _close = FocusNode(debugLabel: 'licorice_gaps.panel.close');
 
   @override
   void initState() {
@@ -1221,7 +1227,7 @@ class _GapsPanelState extends State<GapsPanel> {
               ),
               const SizedBox(height: 2),
               Semantics(
-                key: const ValueKey('denial_gaps.panel.state'),
+                key: const ValueKey('licorice_gaps.panel.state'),
                 liveRegion: true,
                 child: Text(
                   strings.panelState(on: on),
@@ -1259,7 +1265,7 @@ class _GapsPanelState extends State<GapsPanel> {
       children: [
         Text(
           '${pixels.round()}',
-          key: const ValueKey('denial_gaps.panel.value'),
+          key: const ValueKey('licorice_gaps.panel.value'),
           style: TextStyle(
             color: on ? colors.textPrimary : colors.textSecondary,
             fontSize: 28,
@@ -1286,7 +1292,7 @@ class _GapsPanelState extends State<GapsPanel> {
     final slider = Row(
       children: [
         _PanelButton(
-          key: const ValueKey('denial_gaps.panel.minus'),
+          key: const ValueKey('licorice_gaps.panel.minus'),
           focusNode: _minus,
           label: strings.less,
           kind: _ButtonKind.round,
@@ -1296,7 +1302,7 @@ class _GapsPanelState extends State<GapsPanel> {
         const SizedBox(width: 4),
         Expanded(
           child: _GapSlider(
-            key: const ValueKey('denial_gaps.panel.slider'),
+            key: const ValueKey('licorice_gaps.panel.slider'),
             focusNode: _slider,
             pixels: pixels,
             label: strings.sizeLabel,
@@ -1310,7 +1316,7 @@ class _GapsPanelState extends State<GapsPanel> {
         ),
         const SizedBox(width: 4),
         _PanelButton(
-          key: const ValueKey('denial_gaps.panel.plus'),
+          key: const ValueKey('licorice_gaps.panel.plus'),
           focusNode: _plus,
           label: strings.more,
           kind: _ButtonKind.round,
@@ -1396,7 +1402,7 @@ class _GapsPanelState extends State<GapsPanel> {
         overflowSpacing: 8,
         children: [
           _PanelButton(
-            key: const ValueKey('denial_gaps.panel.reset'),
+            key: const ValueKey('licorice_gaps.panel.reset'),
             focusNode: _reset,
             label: strings.reset,
             kind: _ButtonKind.text,
@@ -1419,7 +1425,7 @@ class _GapsPanelState extends State<GapsPanel> {
               ),
             ),
           _PanelButton(
-            key: const ValueKey('denial_gaps.panel.close'),
+            key: const ValueKey('licorice_gaps.panel.close'),
             focusNode: _close,
             label: strings.close,
             kind: _ButtonKind.tonal,
@@ -1431,7 +1437,7 @@ class _GapsPanelState extends State<GapsPanel> {
     );
 
     final card = SizedBox(
-      key: const ValueKey('denial_gaps.panel'),
+      key: const ValueKey('licorice_gaps.panel'),
       width: panelWidth,
       child: _Glass(
         radius: 24,
@@ -1454,12 +1460,12 @@ class _GapsPanelState extends State<GapsPanel> {
 
     final active = widget.interactive;
     return ShellOutsidePressScope(
-      debugLabel: 'denial_gaps.panel',
+      debugLabel: 'licorice_gaps.panel',
       onOutsidePress: widget.onClose,
       active: active,
       keyboardPolicy: ShellKeyboardPolicy.capture,
       child: ShellInputRegion(
-        debugLabel: 'denial_gaps.panel',
+        debugLabel: 'licorice_gaps.panel',
         active: active,
         keyboardPolicy: ShellKeyboardPolicy.capture,
         child: IgnorePointer(
@@ -1731,7 +1737,7 @@ class _GapSwitch extends StatelessWidget {
       excludeSemantics: true,
       onTap: onToggle,
       child: _Pressable(
-        key: const ValueKey('denial_gaps.panel.switch'),
+        key: const ValueKey('licorice_gaps.panel.switch'),
         focusNode: focusNode,
         onPressed: onToggle,
         builder:

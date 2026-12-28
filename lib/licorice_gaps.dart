@@ -37,7 +37,7 @@ final class GapsToggleAction implements ShellAction {
   String get id => actionId;
 
   @override
-  String get provider => 'Window Gaps';
+  String get provider => 'Window Gaps for Denial';
 
   @override
   String label(BuildContext context) => GapsStrings.of(context).title;
@@ -63,7 +63,7 @@ final class GapsNoticeSurface implements ShellSurface {
   const GapsNoticeSurface();
 
   @override
-  String get id => 'denial_gaps.notice';
+  String get id => 'licorice_gaps.notice';
 
   @override
   ShellSurfaceLayer get layer => ShellSurfaceLayer.aboveWindows;
